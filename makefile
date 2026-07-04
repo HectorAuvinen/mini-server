@@ -44,14 +44,6 @@
 #
 # 	# uv run mpremote mount ../../src/ run ../../src/setup/main.py
 #
-# upload-m:
-# 	uv run mpremote cp main.py :main.py
-#
-# upload-b:
-# 	uv run mpremote cp boot.py :boot.py
-#
-# main:
-# 	uv run mpremote run main.py
 PORT ?= auto
 
 FILES = \
@@ -69,12 +61,11 @@ upload:
 	mpremote fs cp app/main.py :main.py
 	mpremote fs cp app/wifi.py :wifi.py
 	mpremote fs cp app/server.py :server.py
+	mpremote fs cp app/display.py :display.py
 	mpremote fs cp secrets.py :secrets.py
 
 run: upload
-	mpremote reset
-# run:
-# 	mpremote connect $(PORT) reset
+	mpremote reset repl
 
 repl:
 	mpremote connect $(PORT) repl
