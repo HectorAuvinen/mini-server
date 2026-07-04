@@ -1,0 +1,119 @@
+[project]
+name = "mini_server"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "adafruit-blinka==9.1.0",
+  "adafruit-circuitpython-busdevice==5.2.17",
+  "adafruit-circuitpython-connectionmanager==3.1.8",
+  "adafruit-circuitpython-framebuf==1.6.12",
+  "adafruit-circuitpython-requests==4.1.17",
+  "adafruit-circuitpython-ssd1306==2.12.24",
+  "adafruit-circuitpython-typing==1.12.3",
+  "adafruit-gpio==1.0.3",
+  "adafruit-platformdetect==3.88.0",
+  "adafruit-pureio==1.1.11",
+  "adafruit-ssd1306==1.6.2",
+  "binho-host-adapter==0.1.6",
+  "bitarray==3.8.0",
+  "bitstring==4.3.1",
+  "cffi==2.0.0",
+  "click==8.3.1",
+  "cryptography==46.0.5",
+  "esptool==5.2.0",
+  "intelhex==2.3.0",
+  "markdown-it-py==4.0.0",
+  "mdurl==0.1.2",
+  "packaging==26.2",
+  "pycparser==3.0",
+  "pyftdi==0.57.1",
+  "pygments==2.19.2",
+  "pyserial==3.5",
+  "pyusb==1.3.1",
+  "pyyaml==6.0.3",
+  "reedsolo==1.7.0",
+  "rich==14.3.3",
+  "rich-click==1.9.7",
+  "setuptools==82.0.1",
+  "spidev==3.8",
+  "sysv-ipc==1.2.0",
+  "typing-extensions==4.15.0",
+  "wheel==0.47.0",
+  "mpremote>=1.28.0",
+  "micropython-esp32-stubs>=1.24.0.post4",
+]
+
+
+[tool.uv]
+package=false
+
+[tool.mpremote]
+dependencies = [
+  "github:dhrosa/udataclasses/udataclasses.py",
+  "uaiohttpclient",
+  "logging",
+  "inspect",
+  "os",
+  "os-path",
+  "pathlib",
+]
+
+# [tool.mip]
+# dependencies = {
+# "pathlib" = "pathlib"
+# }
+# "github:dhrosa/udataclasses/udataclasses.py",
+
+# "uaiohttpclient",
+# "logging",
+# "inspect",
+# "os",
+# "os-path",
+#[build-system]
+# requires = ["hatchling"]
+# build-backend = "hatchling.build"
+#
+# [tool.hatch.build.targets.wheel]
+# packages = ["drivers"] # Change "drivers" to whatever folder actually holds your code
+
+# [build-system]
+# requires = ["uv_build>=0.11.14,<0.12"]
+# build-backend = "uv_build"
+# requires = ["hatchling"]
+# build-backend = "hatchling.build"
+#
+# [tool.hatch.build.targets.wheel]
+# packages = ["src/server"]
+# [tool.setuptools]
+# package-dir = { "src/" = ".venv/" }
+
+# [tool.setuptools.packages.find]
+# where = ["./src"]
+# # include = ["*"]
+# exclude = []
+
+[tool.basedpyright]
+include = ["./src/"]
+venvPath = "./"
+venv = ".venv"
+
+typeCheckingMode = "basic"
+stubPath = "typings"
+typedShedPaths = [".venv/lib/python3.12/site-packages"] # or ["typings"]
+
+diagnosticSecurityOverrides = { "reportMissingModuleSource" = "none" }
+
+reportMissingImports = "error"
+reportMissingTypeStubs = "error"
+
+
+defineConstant = { DEBUG = true }
+
+
+
+
+[project.scripts]
+hello = "src.setup:main"
+
