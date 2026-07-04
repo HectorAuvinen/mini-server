@@ -1,14 +1,12 @@
 import uasyncio as asyncio
-from wifi import connect_wifi
+
 from server import start_server
-from display import display_clock
+from wifi import connect_wifi
 
 
 async def main():
-    connect_wifi()
-
-    asyncio.create_task(display_clock())
-    await start_server()
+    ip = connect_wifi()
+    await start_server(ip)
 
 
 asyncio.run(main())

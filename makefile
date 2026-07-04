@@ -57,6 +57,10 @@ FILES = \
 # 		mpremote connect $(PORT) fs cp $$f :$$(basename $$f); \
 # 	done
 
+upload-p:
+	mpremote fs cp peripherals/main.py :main.py
+	mpremote fs cp peripherals/bmp180.py :bmp180.py
+	mpremote fs cp secrets.py :secrets.py
 upload:
 	mpremote fs cp app/main.py :main.py
 	mpremote fs cp app/wifi.py :wifi.py
@@ -64,6 +68,18 @@ upload:
 	mpremote fs cp app/display.py :display.py
 	mpremote fs cp secrets.py :secrets.py
 
+
+upload-1:
+	mpremote a1 fs cp app/main.py :main.py
+	mpremote a1 fs cp app/wifi.py :wifi.py
+	mpremote a1 fs cp app/server.py :server.py
+	mpremote a1 fs cp app/display.py :display.py
+	mpremote a1  fs cp secrets.py :secrets.py
+run-1: upload-1
+	mpremote a1 reset repl
+
+run-p: upload-p
+	mpremote reset repl
 run: upload
 	mpremote reset repl
 
